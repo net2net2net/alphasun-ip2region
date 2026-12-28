@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "skill": "alphasun_ip2region",
+  "upstream": "https://github.com/lionsoul2014/ip2region/tree/master/data",
+  "updated_at": "2026-12-28T09:01:02+08:00",
+  "databases": {
+    "IPv4": {
+      "file": "ip2region_v4.xdb",
+      "url": "https://raw.githubusercontent.com/lionsoul2014/ip2region/master/data/ip2region_v4.xdb",
+      "etag": "\"80b9046dc87d1d78a7946eed8cf786be5dcc92dcb6aa48655b2c6e168f8f1ec0\"",
+      "size_bytes": 11124956,
+      "sha256": "6521281ff8f6a9c03559cf8b140fc7d7e884e1d56fb439cc3e32dc533c8aea4e",
+      "fetched_at": "2026-12-28T09:01:01+08:00",
+      "probe_hits": 3,
+      "note": "IPv4"
+    },
+    "IPv6": {
+      "file": "ip2region_v6.xdb",
+      "url": "https://raw.githubusercontent.com/lionsoul2014/ip2region/master/data/ip2region_v6.xdb",
+      "etag": "\"226dd121a3a0f718bbaca9fa5537d4f836b5d0ad7ef0ab8305f36b66f0cab947\"",
+      "size_bytes": 37283723,
+      "sha256": "ff19d609aed160428dc1070af2a9bcd1ddefbb2e74704086f6da701e4ef586f4",
+      "fetched_at": "2026-12-21T09:14:42+08:00",
+      "probe_hits": 2,
+      "note": "IPv6"
+    }
+  }
+}

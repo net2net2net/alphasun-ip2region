@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "skill": "alphasun_ip2region",
+  "updated_at": "2026-12-28T10:00:58+08:00",
+  "sources": {
+    "et_compromised": {
+      "name": "ET Compromised",
+      "category": "compromised",
+      "url": "https://rules.emergingthreats.net/blockrules/compromised-ips.txt",
+      "etag": "\"6b2c1404-6917\"",
+      "sha256": "47bfc449135db12aeda05db35014ad175c36fdc0f2dbe8581f3e26da0efc14d5",
+      "ip_count": 1884,
+      "range_count": 0,
+      "fetched_at": "2026-12-28T09:59:19+08:00"
+    },
+    "threatview_high": {
+      "name": "ThreatView 高可信",
+      "category": "malicious",
+      "url": "https://threatview.io/Downloads/IP-High-Confidence-Feed.txt",
+      "etag": "\"3a02e-663a5c7b3d8c2\"",
+      "sha256": "630bb1f067af37852a9802c6b3b5e45481e915bc9e76ccec1424ba6fb2833f85",
+      "ip_count": 16151,
+      "range_count": 0,
+      "fetched_at": "2026-12-28T09:59:29+08:00"
+    },
+    "ipsum": {
+      "name": "IPsum",
+      "category": "aggregated",
+      "url": "https://cdn.jsdelivr.net/gh/stamparm/ipsum@master/ipsum.txt",
+      "etag": "W/\"2541a6-ec8b95afacd545cc\"",
+      "sha256": "e69974622a1e0d71260b6b952456bf3443607d2097c4571859a6446c7ad00b9c",
+      "ip_count": 10073,
+      "range_count": 0,
+      "fetched_at": "2026-12-28T10:00:52+08:00"
+    },
+    "binary_defense": {
+      "name": "Binary Defense ATIF",
+      "category": "malicious",
+      "url": "https://www.binarydefense.com/banlist.txt",
+      "etag": "\"6b31a5cc-10f09\"",
+      "sha256": "e7af5dbf784141c3612f45ba633ba38222de35d1ec4471d171a882b5d7d11382",
+      "ip_count": 4855,
+      "range_count": 0,
+      "fetched_at": "2026-12-28T10:00:57+08:00"
+    }
+  }
+}

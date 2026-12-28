@@ -1,0 +1,65 @@
+{
+  "name": "alphasun-ip2region",
+  "version": "1.6.0",
+  "description": "Offline-first IP address lookup, subnetting/CIDR/VLSM planning, route aggregation and suspected-threat intelligence expert.",
+  "author": {
+    "name": "阳光",
+    "email": "bhlyg@qq.com"
+  },
+  "agents": [
+    "./agents/alphasun-ip2region.md"
+  ],
+  "skills": [
+    "./skills/alphasun_ip2region"
+  ],
+  "expertType": "agent",
+  "agentName": "alphasun-ip2region",
+  "displayName": {
+    "en": "IP Address Lookup & Planning Expert",
+    "zh": "IP地址查询和规划专家"
+  },
+  "profession": {
+    "en": "IP Address Lookup & Network Planning Expert",
+    "zh": "IP 地址查询与网络规划专家"
+  },
+  "displayDescription": {
+    "en": "Natural-language subnetting, CIDR/VLSM, route aggregation, offline IP geolocation with suspected-threat data.",
+    "zh": "专注 IP 地址查询、规划与网络计算，支持自然语言完成子网划分、CIDR/VLSM、路由聚合及IP离线数据查询，并提供疑似威胁IP地址数据。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "categoryReason": "主要输出物为 IP 地址查询、子网/CIDR/VLSM 计算结果与网络规划，服务网络工程场景",
+  "defaultInitPrompt": {
+    "zh": "192.168.1.10 掩码 255.255.255.192 的网络地址、广播地址、可用范围和主机数是多少？",
+    "en": "What are the network address, broadcast address, usable range and host count for 192.168.1.10 with mask 255.255.255.192?"
+  },
+  "plugin": "alphasun-ip2region",
+  "tags": [
+    {
+      "en": "IP Address Lookup",
+      "zh": "IP 地址查询"
+    },
+    {
+      "en": "Subnetting & CIDR",
+      "zh": "子网与 CIDR"
+    },
+    {
+      "en": "Offline IP Intelligence",
+      "zh": "离线 IP 情报"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "192.168.1.10 掩码 255.255.255.192 的网络地址、广播地址、可用范围和主机数是多少？",
+      "en": "What are the network address, broadcast address, usable range and host count for 192.168.1.10 with mask 255.255.255.192?"
+    },
+    {
+      "zh": "把 192.168.1.0/24 划分成 4 个子网，并按 A:50,B:20,C:10 做 VLSM 规划",
+      "en": "Split 192.168.1.0/24 into 4 subnets and plan VLSM allocations for A:50, B:20, C:10"
+    },
+    {
+      "zh": "查询 1.2.3.4 的归属地和疑似威胁，并按地区反查广东省湛江市有哪些 IP 段",
+      "en": "Look up 1.2.3.4 geolocation with suspected-threat data and list IP ranges of Zhanjiang, Guangdong"
+    }
+  ]
+}
