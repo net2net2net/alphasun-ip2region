@@ -39,9 +39,13 @@ python install.py generic --dest <dir> # 任意支持 SKILL.md 的智能体
 **手动安装**：将本目录放入 `~/.workbuddy/plugins/marketplaces/my-experts/plugins/`
 并通过 expert-manager 的 `register_expert.py` 注册到 `marketplace.json`。
 
-**其他智能体**：读取根目录 `AGENTS.md` 即可获得完整身份、命令入口与约束；
-技能本体自包含于 `skills/alphasun_ip2region/`，复制到任何支持 `SKILL.md`
-规范的智能体技能目录即可使用，无外部路径依赖。
+**其他智能体**：读取根目录 `AGENTS.md` 即可获得完整身份、命令入口与约束。为便于不同宿主识别，本包提供三类跨平台入口：
+
+- **根级 `SKILL.md`**：把整个目录拷入任何支持 `SKILL.md` 规范的智能体技能目录即可使用（入口转发到 `skills/alphasun_ip2region/`）；
+- **`.claude-plugin/plugin.json`**：Claude Code 插件元数据，支持插件机制的宿主可直接识别 `skills/alphasun_ip2region`；
+- **`.codebuddy-plugin/plugin.json`**：WorkBuddy 专家元数据（专家中心 / my-experts 市场）。
+
+技能本体自包含于 `skills/alphasun_ip2region/`（纯标准库、零外部路径依赖），上述任一方式均零配置可用。
 
 ## 目录深度
 

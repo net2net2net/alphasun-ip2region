@@ -1,7 +1,7 @@
 # alphasun_ip2region 技术参考
 
 > 本文件供技能执行时作为补充上下文读取。技能入口见 `SKILL.md`。
-> 目录遵循 WorkBuddy 官方规范：`{skill-name}/` 根目录 + `scripts/`、`references/` 一层子目录，**所有文件深度 ≤ 2**。
+> 目录遵循通用技能规范：`{skill-name}/` 根目录 + `scripts/`、`references/` 一层子目录，**所有文件深度 ≤ 2**（兼容 WorkBuddy、Claude Code 等宿主）。
 
 ## 一、依赖边界
 
@@ -14,7 +14,7 @@
 | pip / 第三方包 | **无**。官方 Python binding 已平铺为 `scripts/ip2region_util.py` 与 `scripts/ip2region_searcher.py`；威胁库用标准库 `sqlite3`；DNS 解析用标准库 `socket` |
 | 工作区外路径 / 外部引擎 | **无**。脚本以 `Path(__file__).resolve().parent.parent` 定位技能根，已实测任意 cwd 可调用 |
 | 运行时 | 仅 Python 3.9+ 标准库（实测 3.13.14） |
-| 定时调度 | 外部调度方为 WorkBuddy 自动化（归属地周检 + 威胁库每日）；停用后查询与手动更新不受影响 |
+| 定时调度 | 外部调度方可选（如宿主自动化或系统计划任务：归属地周检 + 威胁库每日）；停用后查询与手动更新不受影响 |
 
 > 「不依赖网络」指 IP 字面量查询路径与本地 hosts 映射解析。数据首次获取、版本更新及未命中本地映射的域名解析需要联网；一旦 IP 库落盘，断网、内网隔离、无包管理权限均可正常查询 IP，域名走本地 hosts 或安全降级。
 > 上游开源 xdb 由官方**不定期更新**（非按月发布），因此周检本质是 ETag 比对。
@@ -227,7 +227,7 @@ python scripts/update.py --rollback    # 从最近 .xdb.bak 回滚
 | 规则 | `FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0` | `FREQ=DAILY;BYHOUR=9;BYMINUTE=30`（GMT+8） |
 | 实际命令 | `python ".../scripts/update.py" --json` | `python ".../scripts/threat_update.py" --json` |
 
-两个脚本均不依赖 WorkBuddy 运行；如需脱离客户端可自行用 Windows 任务计划程序指向对应脚本。
+两个脚本均不依赖宿主运行；脱离宿主时可用系统计划任务（如 Windows 任务计划程序 / cron）指向对应脚本。
 
 ### 4.4 威胁库机制（每日）
 
@@ -278,7 +278,7 @@ python scripts/pack.py --verify        # 只校验已有的 zip
 
 **已知不确定性（据实记录）**：
 
-- 官方文档 `https://open.workbuddy.cn/docs/skill` 的图示为 `{skill-name}/` 包裹一层，但**页面未明确 zip 内顶层结构**，也未提及包大小上限与安装落地路径。
+- 宿主平台技能文档（`https://open.workbuddy.cn/docs/skill`）的图示为 `{skill-name}/` 包裹一层，但**页面未明确 zip 内顶层结构**，也未提及包大小上限与安装落地路径。
 - 第三方实测资料（GitHub `tramito-skill` 安装指引、ima.qq.com 相关文档）称「SKILL.md 必须位于 zip 根目录，不得有包裹目录」，并提到「宿主 zip ≤ 1.5 MB」。这两点**未在官方页面得到证实**，且第三方之间对包裹层的说法互相矛盾。
 - 因此默认产出**根布局 + 全量包**；若开放平台上传解析失败，用 `--wrapped` 重打一次；若因大小被拒，用 `--slim` 生成瘦身包（安装后首次需联网执行 `update.py` 与 `threat_update.py` 拉取数据，会破坏「装完即用」）。
 - 开放平台另需表单独立上传技能图标（512×512、建议 ≤500 KB，不放在 zip 内）——此为第三方资料所述，官方页面未提及。

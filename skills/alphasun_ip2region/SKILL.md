@@ -91,7 +91,7 @@ metadata:
 
 威胁说明统一以「疑似」开头，注明威胁类别与命中来源，属多源 OSINT 研判参考，**不是最终定性**；公开互联网无专门「电讯诈骗 IP」实时源，可通过可选 `data/custom_scam_ips.txt` 接入内部或人工核实的电诈/钓鱼清单。
 
-本版本按 WorkBuddy 官方技能规范整改：**目录层级 ≤ 2**，`SKILL.md` 补齐 8 个必填字段，可执行脚本归入 `scripts/`，参考资料归入 `references/`，并可通过 `scripts/pack.py` 产出可上传安装的 zip 包。
+本版本按通用技能规范整改：**目录层级 ≤ 2**，`SKILL.md` 补齐必填字段，可执行脚本归入 `scripts/`，参考资料归入 `references/`，并可通过 `scripts/pack.py` 产出可上传安装的 zip 包。兼容 WorkBuddy 技能规范与任意支持 `SKILL.md` 的智能体技能目录。
 
 ## 目录结构（两层）
 
