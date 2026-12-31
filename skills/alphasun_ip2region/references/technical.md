@@ -15,6 +15,8 @@
 | 工作区外路径 / 外部引擎 | **无**。脚本以 `Path(__file__).resolve().parent.parent` 定位技能根，已实测任意 cwd 可调用 |
 | 运行时 | 仅 Python 3.9+ 标准库（实测 3.13.14） |
 | 定时调度 | 外部调度方可选（如宿主自动化或系统计划任务：归属地周检 + 威胁库每日）；停用后查询与手动更新不受影响 |
+| 进程派生 / 动态执行 | **无**。全部脚本零 `subprocess`/`os.system`/`eval`/`exec`；自检在进程内完成（切换 cwd + 重定向 stdout），不派生任何子进程 |
+| 文件写入 | 仅两类：更新器写技能内 `data/`；`region_reverse.py --export` 写用户显式指定路径（CSV/Markdown 清单） |
 
 > 「不依赖网络」指 IP 字面量查询路径与本地 hosts 映射解析。数据首次获取、版本更新及未命中本地映射的域名解析需要联网；一旦 IP 库落盘，断网、内网隔离、无包管理权限均可正常查询 IP，域名走本地 hosts 或安全降级。
 > 上游开源 xdb 由官方**不定期更新**（非按月发布），因此周检本质是 ETag 比对。
@@ -330,7 +332,7 @@ python scripts/selftest.py
 | 项目 | 值 |
 | --- | --- |
 | 目录 | `D:/SynologyDrive/Workspace/alphasun_ip2region` |
-| 版本 | 1.6.0（离线优先 DNS 解析与降级 + 按地区反查 IP 段 + 确定性 IP 运算） |
+| 版本 | 1.6.1（安全整改：零进程派生、显式安全合规声明；此前为 1.6.0） |
 | 归属地数据基线 | 2026-11-11，见 `data/version.json` |
 | 威胁库 | `data/threat_ips.db`，每日增量聚合，见 `data/threat_version.json` |
 | 域名解析 | `scripts/dns_resolve.py`，本地 `data/hosts.txt` 优先 + 系统 `getaddrinfo` 兜底，支持 `--no-dns` / `--dns-timeout` |

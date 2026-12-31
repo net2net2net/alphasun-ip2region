@@ -18,7 +18,6 @@ sys.dont_write_bytecode = True  # 自检过程本身也不得污染技能目录
 import json
 import os
 import socket
-import subprocess
 import urllib.request
 from pathlib import Path
 
@@ -322,33 +321,39 @@ def main() -> int:
     check("非法输入与非连续掩码安全降级（中文错误）",
           len(errs) == 2 and "无效的 IP" in errs[0] and "非连续子网掩码" in errs[1])
 
-    print("\n[5] 路径无关性：从任意工作目录调用")
+    print("\n[5] 路径无关性：从任意工作目录调用（进程内切换 cwd，全自检零子进程派生）")
     anchor = Path(sys.executable).anchor
-    env = dict(os.environ)
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    prev_cwd = os.getcwd()
+    portable = rev_portable = False
+    detail = rev_detail = ""
     try:
-        proc = subprocess.run(
-            [sys.executable, str(SCRIPTS / "ip_query.py"), "--json", "1.2.3.4"],
-            cwd=str(anchor), capture_output=True, text=True,
-            encoding="utf-8", errors="replace", timeout=60, env=env,
-        )
-        portable = proc.returncode == 0 and '"found": true' in proc.stdout
-        detail = "cwd=%s rc=%d" % (anchor, proc.returncode)
-    except Exception as exc:
-        portable, detail = False, str(exc)
-    check("任意 cwd 下独立调用成功", portable, detail)
+        os.chdir(anchor)
+        import contextlib
+        import io
+        import ip_query
 
-    try:
-        proc = subprocess.run(
-            [sys.executable, str(SCRIPTS / "ip_query.py"), "--region", "中国/广东省/湛江市",
-             "--ip-version", "IPv4", "--limit", "1", "--json"],
-            cwd=str(anchor), capture_output=True, text=True,
-            encoding="utf-8", errors="replace", timeout=60, env=env,
-        )
-        rev_portable = proc.returncode == 0 and '"mode": "region_reverse"' in proc.stdout
-        rev_detail = "cwd=%s rc=%d" % (anchor, proc.returncode)
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc1 = ip_query.main(["--json", "1.2.3.4"])
+            portable = rc1 == 0 and '"found": true' in buf.getvalue()
+            detail = "cwd=%s rc=%d" % (anchor, rc1)
+        except Exception as exc:
+            detail = str(exc)
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc2 = ip_query.main(["--region", "中国/广东省/湛江市",
+                                     "--ip-version", "IPv4", "--limit", "1", "--json"])
+            rev_portable = rc2 == 0 and '"mode": "region_reverse"' in buf.getvalue()
+            rev_detail = "cwd=%s rc=%d" % (anchor, rc2)
+        except Exception as exc:
+            rev_detail = str(exc)
     except Exception as exc:
-        rev_portable, rev_detail = False, str(exc)
+        detail = detail or str(exc)
+    finally:
+        os.chdir(prev_cwd)
+    check("任意 cwd 下独立调用成功", portable, detail)
     check("任意 cwd 下按地区反查成功", rev_portable, rev_detail)
 
     print("\n[6] 运行零残留")

@@ -3,7 +3,7 @@ name: alphasun-ip2region
 display_name: IP 地址查询和规划
 display_name_en: IP Address Lookup & Planning
 description: "离线优先的 IP 地址查询与网络规划专家技能：自然语言完成子网划分、CIDR/VLSM、路由聚合与四大基础计算，IPv4/IPv6 归属地查询、按地区反查 IP 段、疑似威胁 IP 数据；纯 Python 标准库、零第三方依赖。完整实现位于 skills/alphasun_ip2region/，本根级 SKILL.md 供将整个目录作为单一技能安装的宿主使用。"
-version: 1.6.0
+version: 1.6.1
 author: "alphasun"
 allowed-tools: Bash,Read
 ---

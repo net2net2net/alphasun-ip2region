@@ -15,6 +15,7 @@
   --force     目标已存在时先删除再安装
 """
 import argparse
+import json
 import shutil
 import subprocess
 import sys
@@ -65,7 +66,8 @@ def copy_tree(src: Path, dst: Path, force: bool) -> bool:
     dst.parent.mkdir(parents=True, exist_ok=True)
 
     def ignore(d, names):
-        return [n for n in names if n == "__pycache__" or n.endswith((".bak", ".log", ".part"))]
+        return [n for n in names if n in (".git", "__pycache__")
+                or n.endswith((".bak", ".log", ".part"))]
 
     shutil.copytree(src, dst, ignore=ignore)
     return True
@@ -129,6 +131,14 @@ def install_skill(dest: Path, force: bool, verify: bool, label: str) -> int:
     return 0
 
 
+def _version() -> str:
+    meta = HERE / ".codebuddy-plugin" / "plugin.json"
+    try:
+        return json.loads(meta.read_text(encoding="utf-8")).get("version", "?")
+    except (OSError, ValueError):
+        return "?"
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="alphasun-ip2region 专家/技能安装器（零网络、零第三方依赖）")
     parser.add_argument("target", nargs="?", default="workbuddy-expert",
@@ -144,7 +154,7 @@ def main(argv=None) -> int:
     except (AttributeError, OSError):
         pass
 
-    print("alphasun-ip2region · IP地址查询和规划专家 v1.6.0")
+    print("alphasun-ip2region · IP地址查询和规划专家 v%s" % _version())
     print("源目录：%s\n" % HERE)
 
     if args.target == "workbuddy-expert":

@@ -1,10 +1,12 @@
 {
   "name": "alphasun-ip2region",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Offline-first IP address lookup, subnetting/CIDR/VLSM planning, route aggregation and suspected-threat intelligence expert (IP地址查询和规划专家).",
   "author": {
     "name": "阳光",
     "email": "bhlyg@qq.com"
   },
-  "skills": ["./skills/alphasun_ip2region"]
+  "skills": [
+    "./skills/alphasun_ip2region"
+  ]
 }

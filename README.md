@@ -58,5 +58,5 @@ python install.py generic --dest <dir> # 任意支持 SKILL.md 的智能体
 
 ## 版本
 
-- 专家插件：1.6.0（与内嵌技能 alphasun_ip2region 1.6.0 同步）
+- 专家插件：1.6.1（与内嵌技能 alphasun_ip2region 1.6.1 同步）
 - 离线数据：IPv4 xdb 2026-12-28、IPv6 xdb 2026-12-21、威胁库 2026-12-28
