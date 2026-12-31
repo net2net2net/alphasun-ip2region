@@ -24,6 +24,9 @@ alphasun-ip2region/
 
 ## 安装与使用
 
+**在以下目录可以技能方式安装**
+https://github.com/net2net2net/alphasun-ip2region/skills/alphasun_ip2region/
+
 **一键安装**（纯标准库、零网络；`--verify` 安装后自动跑 44 项自检）：
 
 ```bash
