@@ -19,7 +19,7 @@ alphasun-ip2region/
 ├── .codebuddy-plugin/plugin.json   # 专家元数据（categoryId: 02-Engineering）
 ├── agents/alphasun-ip2region.md    # 专家角色定义（自然语言 → 确定性脚本编排）
 ├── avatars/expert.png              # 512×512 头像
-└── skills/alphasun_ip2region/      # 内嵌完整 1.6.0 技能（含离线数据）
+└── skills/alphasun_ip2region/      # 内嵌完整 1.6.1 技能（含离线数据）
 ```
 
 ## 安装与使用
